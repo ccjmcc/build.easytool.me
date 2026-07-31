@@ -1,0 +1,3 @@
+import type { MetadataRoute } from "next";
+import { calculators } from "../lib/calculators";
+export default function sitemap(): MetadataRoute.Sitemap { const base = "https://build.easytool.me"; const now = new Date(); return [{ url: `${base}/`, lastModified: now, changeFrequency: "weekly", priority: 1 }, { url: `${base}/calculators`, lastModified: now, changeFrequency: "weekly", priority: 0.9 }, ...calculators.map((calculator) => ({ url: `${base}/calculators/${calculator.slug}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.8 })), ...["about", "methodology", "privacy", "terms", "contact"].map((page) => ({ url: `${base}/${page}`, lastModified: now, changeFrequency: "yearly" as const, priority: page === "methodology" ? 0.6 : 0.3 }))]; }

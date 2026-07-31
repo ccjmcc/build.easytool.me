@@ -35,6 +35,16 @@ test("server-renders an indexable calculator page", async () => {
   assert.match(html, /application\/ld\+json/);
 });
 
+test("server-renders an indexable category guide", async () => {
+  const response = await render("/categories/concrete-and-masonry");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /Concrete &amp; masonry/);
+  assert.match(html, /FAQPage/);
+  assert.match(html, /BreadcrumbList/);
+  assert.match(html, /Concrete Calculator/);
+});
+
 test("publishes robots and sitemap routes", async () => {
   const [robots, sitemap] = await Promise.all([render("/robots.txt"), render("/sitemap.xml")]);
   assert.equal(robots.status, 200);
@@ -43,4 +53,5 @@ test("publishes robots and sitemap routes", async () => {
   const xml = await sitemap.text();
   assert.match(xml, /\/calculators\/concrete-calculator/);
   assert.match(xml, /\/calculators\/roofing-calculator/);
+  assert.match(xml, /\/categories\/concrete-and-masonry/);
 });

@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const source = await readFile(new URL("../lib/calculators.ts", import.meta.url), "utf8");
+const categorySource = await readFile(new URL("../lib/categories.ts", import.meta.url), "utf8");
 const slugs = [...source.matchAll(/slug:\s*"([^"]+-calculator)"/g)].map((match) => match[1]);
 
 test("ships twenty unique calculator landing pages", () => {
@@ -19,4 +20,14 @@ test("every calculator documents a formula, limitations and search summary", () 
     assert.match(entry, /formula:/);
     assert.match(entry, /tips:\s*\[/);
   }
+});
+
+test("ships five unique topic hubs with planning content and FAQs", () => {
+  const categorySlugs = [...categorySource.matchAll(/slug:\s*"([^"]+)"/g)].map((match) => match[1]);
+  assert.equal(categorySlugs.length, 5);
+  assert.equal(new Set(categorySlugs).size, 5);
+  assert.equal((categorySource.match(/introduction:\s*"/g) ?? []).length, 5);
+  assert.equal((categorySource.match(/planningSteps:\s*\[/g) ?? []).length, 5);
+  assert.equal((categorySource.match(/commonMistakes:\s*\[/g) ?? []).length, 5);
+  assert.equal((categorySource.match(/faqs:\s*\[/g) ?? []).length, 5);
 });

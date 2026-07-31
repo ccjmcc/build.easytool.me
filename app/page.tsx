@@ -2,10 +2,11 @@ import Link from "next/link";
 import { CalculatorCard } from "./components/CalculatorCard";
 import { PageShell } from "./components/SiteShell";
 import { calculators, categories } from "../lib/calculators";
+import { getCategoryGuideByName } from "../lib/categories";
 
 export default function Home() {
   const featured = ["concrete-calculator", "gravel-calculator", "paint-calculator", "flooring-calculator", "roofing-calculator", "mulch-calculator"].map((slug) => calculators.find((item) => item.slug === slug)!).filter(Boolean);
-  const websiteSchema = { "@context": "https://schema.org", "@type": "WebSite", name: "BuildCalc", url: "https://build.easytool.me/", description: "Free construction and home improvement calculators.", potentialAction: { "@type": "SearchAction", target: "https://build.easytool.me/calculators?q={search_term_string}", "query-input": "required name=search_term_string" } };
+  const websiteSchema = { "@context": "https://schema.org", "@type": "WebSite", name: "BuildCalc", url: "https://build.easytool.me/", description: "Free construction and home improvement calculators." };
   return (
     <PageShell>
       <main>
@@ -44,7 +45,7 @@ export default function Home() {
 
         <section className="section shell category-section">
           <div className="section-heading"><div><span className="section-index">03 / CATEGORIES</span><h2>From foundation<br />to finish.</h2></div><p>A focused library for material quantities, coverage, packaging and preliminary cost.</p></div>
-          <div className="category-list">{categories.map((category, index) => <Link key={category} href={`/calculators#${category.toLowerCase().replaceAll(" ", "-").replaceAll("&", "and")}`}><span>{String(index + 1).padStart(2, "0")}</span><strong>{category}</strong><em>{calculators.filter((item) => item.category === category).length} tools</em><b>↗</b></Link>)}</div>
+          <div className="category-list">{categories.map((category, index) => { const guide = getCategoryGuideByName(category)!; return <Link key={category} href={`/categories/${guide.slug}`}><span>{String(index + 1).padStart(2, "0")}</span><strong>{category}</strong><em>{calculators.filter((item) => item.category === category).length} tools + guide</em><b>↗</b></Link>; })}</div>
         </section>
 
         <section className="cta-section blueprint-grid"><div className="shell cta-inner"><span className="section-index">READY WHEN YOU ARE</span><h2>Put a number<br />on the next project.</h2><p>Choose a calculator, enter the measurements, and get an editable planning estimate in seconds.</p><Link className="button primary-button" href="/calculators">Browse all calculators <span>→</span></Link></div></section>

@@ -54,3 +54,22 @@ button,input,select { font:inherit; }
 @media (max-width:900px) { .hero-grid,.calculator-workbench,.tool-title { grid-template-columns:1fr; }.hero-grid { gap:55px; }.hero-demo { max-width:600px; }.card-grid { grid-template-columns:repeat(2,1fr); }.footer-grid { grid-template-columns:1.5fr 1fr 1fr; }.footer-note { grid-column:1/-1; }.result-panel { position:static; }.stats-grid { grid-template-columns:1fr 1fr; }.stats-grid>div:nth-child(3) { border-top:1px solid var(--line); }.stats-grid>div:nth-child(4) { border-top:1px solid var(--line); }.process-grid { grid-template-columns:1fr; }.process-grid article+article { border-left:0;border-top:1px solid rgba(255,255,255,.18); }.section-heading { align-items:start;flex-direction:column; }.tool-stamp { display:none; } }
 @media (max-width:640px) { .shell { width:min(100% - 26px,1180px); }.header-inner { min-height:67px; }.nav-links { display:none; }.header-cta { margin-left:auto;font-size:0;padding:10px; }.header-cta::after { content:"Tools";font-size:12px; }.hero-grid { min-height:auto;padding-block:58px; }.hero h1,.page-hero h1 { font-size:52px; }.hero-copy>p { font-size:16px; }.hero-actions { align-items:stretch;flex-direction:column; }.text-button { align-self:flex-start; }.hero-demo { box-shadow:9px 9px 0 var(--orange); }.demo-diagram { height:190px; }.slab-shape { width:190px;height:90px; }.stats-grid,.card-grid,.field-grid,.content-grid,.footer-grid { grid-template-columns:1fr; }.stats-grid>div { border-right:1px solid var(--line);border-top:1px solid var(--line); }.section { padding-block:75px; }.section-heading h2 { font-size:43px; }.calculator-card { min-height:220px; }.category-list a { grid-template-columns:45px 1fr 20px; }.category-list em { display:none; }.category-list strong { font-size:19px; }.footer-note { grid-column:auto; }.page-hero { padding-block:65px; }.page-hero>div>p { font-size:16px; }.tool-title { margin-top:42px; }.tool-title h1 { font-size:48px; }.input-panel,.result-panel { padding:20px; }.safety-callout { flex-direction:column;gap:8px; }.safety-callout strong { min-width:0; }.primary-result strong { font-size:36px; }.contact-email { font-size:24px; }.not-found h1 { font-size:50px; } }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; }.button,.calculator-card { transition:none; } }
+.category-guide-link { color:var(--orange);font:750 12px/1 var(--font-geist-mono); }
+.category-guide-link:hover { text-decoration:underline; }
+.category-guide { padding-block:78px 115px; }
+.guide-intro { max-width:880px;margin-bottom:72px; }
+.guide-intro h2,.guide-columns h2,.faq-section h2 { margin:13px 0 18px;font-size:clamp(31px,4vw,48px);line-height:1.05;letter-spacing:-.055em; }
+.guide-intro p { margin:0;color:var(--muted);font-size:18px;line-height:1.8; }
+.guide-columns { display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:78px; }
+.guide-columns>section { padding:34px;background:var(--white);border:1px solid var(--line); }
+.guide-columns h2 { font-size:31px; }
+.guide-columns ol,.guide-columns ul { margin:0;padding-left:22px; }
+.guide-columns li { padding-left:7px;color:var(--muted);line-height:1.7; }
+.guide-columns li+li { margin-top:12px; }
+.faq-section { margin-top:78px; }
+.faq-list { margin-top:30px;border-top:1px solid var(--line); }
+.faq-list details { border-bottom:1px solid var(--line);background:var(--white); }
+.faq-list summary { cursor:pointer;padding:24px 26px;font-size:17px;font-weight:800;list-style-position:inside; }
+.faq-list p { margin:0;padding:0 26px 25px 48px;color:var(--muted);line-height:1.7; }
+@media (max-width:900px) { .guide-columns { grid-template-columns:1fr; } }
+@media (max-width:640px) { .category-guide { padding-block:58px 85px; }.guide-intro p { font-size:16px; }.directory-heading { align-items:flex-start;gap:16px; }.category-guide-link { text-align:right;line-height:1.35; }.guide-columns>section { padding:25px; }.faq-list summary { padding-inline:18px; }.faq-list p { padding-inline:35px 18px; } }

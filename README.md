@@ -7,6 +7,7 @@ Production URL: `https://build.easytool.me`
 ## What ships in the first release
 
 - 20 server-rendered calculator landing pages with unique metadata and formulas.
+- 5 indexable category guides with FAQ and breadcrumb structured data for stronger topic clusters.
 - A browser-side estimation engine with imperial and metric inputs.
 - Editable waste, product coverage, packaging and price assumptions.
 - About, methodology, privacy, terms and contact pages.

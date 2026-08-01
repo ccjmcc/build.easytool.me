@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   authors: [{ name: "EasyTool.me", url: "https://www.easytool.me" }],
   creator: "EasyTool.me",
   publisher: "EasyTool.me",
+  verification: { google: "zr8r0ucl2xl7yH5g5Vf7BRd_FNz2JyyMqT9xQqLt3RU" },
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",

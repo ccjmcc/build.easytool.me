@@ -2,6 +2,17 @@
 
 This guide publishes BuildCalc from GitHub to Cloudflare and connects `build.easytool.me`.
 
+## Current production setup
+
+- GitHub repository: `https://github.com/ccjmcc/build.easytool.me`
+- Cloudflare Worker: `buildcalc`
+- Production branch: `main`
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+- Custom domain: `https://build.easytool.me`
+
+GitHub automatic deployments and the custom domain were connected on August 1, 2026. The remaining sections document how to reproduce, verify and operate the setup.
+
 ## 1. Create the GitHub repository
 
 1. Sign in at `https://github.com/new`.

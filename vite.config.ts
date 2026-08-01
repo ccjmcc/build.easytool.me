@@ -14,6 +14,9 @@ const isCodexSeatbeltSandbox = process.env.CODEX_SANDBOX === "seatbelt";
 const localBindingConfig = {
   main: "./worker/index.ts",
   compatibility_flags: ["nodejs_compat"],
+  routes: [{ pattern: "build.easytool.me", custom_domain: true }],
+  workers_dev: false,
+  preview_urls: false,
   d1_databases: d1
     ? [
         {

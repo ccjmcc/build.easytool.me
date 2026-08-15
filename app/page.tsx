@@ -6,7 +6,27 @@ import { getCategoryGuideByName } from "../lib/categories";
 
 export default function Home() {
   const featured = ["concrete-calculator", "gravel-calculator", "paint-calculator", "flooring-calculator", "roofing-calculator", "mulch-calculator"].map((slug) => calculators.find((item) => item.slug === slug)!).filter(Boolean);
-  const websiteSchema = { "@context": "https://schema.org", "@type": "WebSite", name: "BuildCalc", url: "https://build.easytool.me/", description: "Free construction and home improvement calculators." };
+  const websiteSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://build.easytool.me/#website",
+        name: "BuildCalc",
+        url: "https://build.easytool.me/",
+        description: "Free construction and home improvement calculators with visible formulas and editable assumptions.",
+        dateModified: "2026-08-16",
+        publisher: { "@id": "https://build.easytool.me/#publisher" },
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://build.easytool.me/#publisher",
+        name: "EasyTool.me",
+        url: "https://www.easytool.me/",
+        contactPoint: { "@type": "ContactPoint", email: "contact@easytool.me", contactType: "editorial corrections" },
+      },
+    ],
+  };
   return (
     <PageShell>
       <main>
@@ -46,6 +66,15 @@ export default function Home() {
         <section className="section shell category-section">
           <div className="section-heading"><div><span className="section-index">03 / CATEGORIES</span><h2>From foundation<br />to finish.</h2></div><p>A focused library for material quantities, coverage, packaging and preliminary cost.</p></div>
           <div className="category-list">{categories.map((category, index) => { const guide = getCategoryGuideByName(category)!; return <Link key={category} href={`/categories/${guide.slug}`}><span>{String(index + 1).padStart(2, "0")}</span><strong>{category}</strong><em>{calculators.filter((item) => item.category === category).length} tools + guide</em><b>↗</b></Link>; })}</div>
+        </section>
+
+        <section className="section shell editorial-section">
+          <div className="section-heading"><div><span className="section-index">04 / EDITORIAL STANDARD</span><h2>Checkable by design,<br />not a black box.</h2></div><p>Google can find a page; people still need a reason to trust it. BuildCalc publishes the formula, assumptions, limitations and a worked example with every calculator.</p></div>
+          <div className="content-grid">
+            <article className="method-card"><span className="step-label">HOW</span><h2>Transparent calculation method</h2><p>Measurements are converted to consistent internal units before geometry, waste and whole-package rounding are applied. Read the complete <Link href="/methodology">calculation methodology</Link>.</p></article>
+            <article className="tips-card"><span className="step-label">WHO</span><h2>Maintained by EasyTool.me</h2><p>BuildCalc is published by EasyTool.me for homeowners, contractors and DIY project planning. See <Link href="/about">who maintains the calculators</Link> or <Link href="/contact">report a reproducible correction</Link>.</p></article>
+          </div>
+          <p className="editorial-note">Every result is a preliminary quantity estimate. Product coverage, density, structural requirements, local code and supplier order rules must be verified before purchase. Site and calculator guidance last materially reviewed August 16, 2026.</p>
         </section>
 
         <section className="cta-section blueprint-grid"><div className="shell cta-inner"><span className="section-index">READY WHEN YOU ARE</span><h2>Put a number<br />on the next project.</h2><p>Choose a calculator, enter the measurements, and get an editable planning estimate in seconds.</p><Link className="button primary-button" href="/calculators">Browse all calculators <span>→</span></Link></div></section>

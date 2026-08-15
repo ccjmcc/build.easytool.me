@@ -30,6 +30,11 @@ export function SiteFooter() {
         <div>
           <h2>Explore</h2>
           <Link href="/calculators">All calculators</Link>
+          <Link href="/categories/concrete-and-masonry">Concrete &amp; masonry</Link>
+          <Link href="/categories/ground-and-landscape">Ground &amp; landscape</Link>
+          <Link href="/categories/interior-finishes">Interior finishes</Link>
+          <Link href="/categories/roof-and-exterior">Roof &amp; exterior</Link>
+          <Link href="/categories/measurement">Measurement</Link>
           <Link href="/methodology">Methodology</Link>
           <Link href="/about">About</Link>
         </div>

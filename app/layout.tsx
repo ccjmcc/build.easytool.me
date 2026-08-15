@@ -15,6 +15,11 @@ export const metadata: Metadata = {
   creator: "EasyTool.me",
   publisher: "EasyTool.me",
   verification: { google: "zr8r0ucl2xl7yH5g5Vf7BRd_FNz2JyyMqT9xQqLt3RU" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",

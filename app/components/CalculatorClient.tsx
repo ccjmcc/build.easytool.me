@@ -43,8 +43,8 @@ export function CalculatorClient({ calculator }: { calculator: CalculatorDefinit
   const [ceiling, setCeiling] = useState(true);
   const [pitch, setPitch] = useState(6);
   const [bundlesPerSquare, setBundlesPerSquare] = useState(3);
-  const [brickWidth, setBrickWidth] = useState(calculator.kind === "block" ? 16 : 7.625);
-  const [brickHeight, setBrickHeight] = useState(calculator.kind === "block" ? 8 : 2.25);
+  const [brickWidth, setBrickWidth] = useState(calculator.kind === "block" ? 15.625 : 7.625);
+  const [brickHeight, setBrickHeight] = useState(calculator.kind === "block" ? 7.625 : 2.25);
   const [joint, setJoint] = useState(0.375);
   const [gateWidth, setGateWidth] = useState(0);
 
@@ -176,12 +176,17 @@ export function CalculatorClient({ calculator }: { calculator: CalculatorDefinit
     const tons = calculator.density ? cubicFeet * calculator.density / 2000 : 0;
     const costBase = calculator.priceBasis === "ton" ? tons : cubicYards;
     const primary = calculator.kind === "footing" || calculator.materialName === "concrete" ? `${round(cubicYards)} yd³` : calculator.priceBasis === "ton" ? `${round(tons)} tons` : `${round(cubicYards)} yd³`;
-    return [
+    const volumeResults: Result[] = [
       { label: "Estimated order", value: primary, primary: true },
+      { label: "Cubic yards", value: `${round(cubicYards)} yd³` },
       { label: "Cubic feet", value: `${round(cubicFeet)} ft³` },
       { label: "Cubic meters", value: `${round(cubicMeters)} m³` },
-      { label: calculator.priceBasis === "ton" ? "Estimated material cost" : "Estimated material cost", value: money(costBase * price) },
     ];
+    if (calculator.density) volumeResults.push({ label: "Approximate weight", value: `${round(tons)} tons` });
+    if (calculator.slug === "concrete-calculator") volumeResults.push({ label: "60 lb bags", value: `${Math.ceil(cubicFeet / 0.45)}` });
+    if (calculator.slug === "mulch-calculator") volumeResults.push({ label: "2 cu ft bags", value: `${Math.ceil(cubicFeet / 2)}` });
+    volumeResults.push({ label: "Estimated material cost", value: money(costBase * price) });
+    return volumeResults;
   }, [calculator, length, width, depth, height, quantity, waste, unit, depthUnit, price, coverage, coats, openings, boxCoverage, tileWidth, tileHeight, piecesPerBox, sheet, ceiling, pitch, bundlesPerSquare, brickWidth, brickHeight, joint, gateWidth]);
 
   const commonUnit = <SelectField label="Length unit" value={unit} onChange={setUnit} options={[{ value: "ft", label: "Feet" }, { value: "m", label: "Meters" }, { value: "in", label: "Inches" }, { value: "cm", label: "Centimeters" }]} />;

@@ -1,4 +1,20 @@
 import type { MetadataRoute } from "next";
 import { calculators } from "../lib/calculators";
 import { categoryGuides } from "../lib/categories";
-export default function sitemap(): MetadataRoute.Sitemap { const base = "https://build.easytool.me"; const now = new Date(); return [{ url: `${base}/`, lastModified: now, changeFrequency: "weekly", priority: 1 }, { url: `${base}/calculators`, lastModified: now, changeFrequency: "weekly", priority: 0.9 }, ...categoryGuides.map((guide) => ({ url: `${base}/categories/${guide.slug}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.85 })), ...calculators.map((calculator) => ({ url: `${base}/calculators/${calculator.slug}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.8 })), ...["about", "methodology", "privacy", "terms", "contact"].map((page) => ({ url: `${base}/${page}`, lastModified: now, changeFrequency: "yearly" as const, priority: page === "methodology" ? 0.6 : 0.3 }))]; }
+
+const base = "https://build.easytool.me";
+const contentUpdate = "2026-08-16";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  return [
+    { url: `${base}/`, lastModified: contentUpdate },
+    { url: `${base}/calculators`, lastModified: contentUpdate },
+    ...categoryGuides.map((guide) => ({ url: `${base}/categories/${guide.slug}`, lastModified: contentUpdate })),
+    ...calculators.map((calculator) => ({ url: `${base}/calculators/${calculator.slug}`, lastModified: contentUpdate })),
+    { url: `${base}/about`, lastModified: contentUpdate },
+    { url: `${base}/methodology`, lastModified: contentUpdate },
+    { url: `${base}/privacy`, lastModified: "2026-08-02" },
+    { url: `${base}/terms`, lastModified: "2026-07-31" },
+    { url: `${base}/contact`, lastModified: "2026-07-31" },
+  ];
+}
